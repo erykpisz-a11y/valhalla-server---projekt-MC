@@ -1,0 +1,396 @@
+
+@font-face {
+    font-family: 'IBMPlexMono';
+    src: url('../../font/IBMPlexMono-Regular.woff2') format('woff2');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Minecrafter';
+    src: url('../../font/minecraft_pl_font.woff2') format('woff2');
+    font-display: swap;
+}
+
+:root {
+    --font-family-IBMPlexMono: 'IBMPlexMono', monospace;
+    --font-family-minecrafter: 'Minecrafter', sans-serif;
+    
+    --font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); 
+    --font-h1: clamp(2rem, 1.5rem + 2.5vw, 4rem);   
+    --font-h2: clamp(1.5rem, 1.3rem + 1.5vw, 2.5rem);         
+    --font-h3: clamp(1.25rem, 1.15rem + 0.8vw, 1.75rem);   
+    
+    --bg-dark: #121212;
+    --bg-panel: rgba(20, 20, 20, 0.85);
+    --bg-input: #1a1a1a;
+    --text-hover: #55FF55;
+    --text-strona: #E0E0E0;
+    --accent-color: #ffaa00;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    font-family: var(--font-family-IBMPlexMono);
+    font-weight: 400;
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    background-color: var(--bg-dark);
+    color: var(--text-strona);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+.wrapper {
+    width: 100vw;
+    min-height: 100vh;
+}
+
+/* --- NAWIGACJA (GRID + HAMBURGER DLA SMARTFONÓW) --- */
+nav {
+    display: grid;
+    width: 100%;
+    min-height: 10vh;
+    grid-template-columns: repeat(12, 1fr);
+    background-color: rgba(10, 10, 10, 0.95);
+    border-bottom: 3px solid #000;
+    align-items: center;
+    padding: 10px 20px;
+    position: relative;
+    z-index: 100;
+}
+
+.logo {
+    grid-column: span 3;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo img {
+    height: 45px;
+    width: auto;
+    image-rendering: pixelated;
+}
+
+.logo h3 {
+    font-family: var(--font-family-minecrafter);
+    font-size: var(--font-h3);
+    color: var(--accent-color);
+}
+
+.subpages {
+    grid-column: span 7;
+}
+
+.subpages ul {
+    display: flex;
+    justify-content: space-evenly;
+    list-style-type: none;
+}
+
+.subpages ul li a {
+    color: var(--text-strona);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.subpages ul li a:hover {
+    color: var(--text-hover);
+}
+
+.login-btn-container {
+    grid-column: span 2;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.menu-toggle, .hamburger {
+    display: none;
+}
+
+/* --- BUTTONY (STYL MINECRAFT) --- */
+button {
+    background-color: #4a4a4a;
+    color: var(--text-strona);
+    border: none;
+    padding: 10px 20px;
+    font-family: var(--font-family-IBMPlexMono);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 
+        inset -3px -3px 0px 0px #212121,
+        inset 3px 3px 0px 0px #8b8b8b,
+        0px 0px 0px 3px #000000;
+    transition: all 0.1s;
+    image-rendering: pixelated;
+}
+
+button:hover {
+    background-color: #5c8b3e;
+    box-shadow: 
+        inset -3px -3px 0px 0px #2d4d1a, 
+        inset 3px 3px 0px 0px #82b95d,
+        0px 0px 0px 3px #000000;
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 
+        inset 3px 3px 0px 0px #212121,
+        inset -3px -3px 0px 0px #8b8b8b,
+        0px 0px 0px 3px #000000;
+}
+
+/* --- HERO BANNER --- */
+.container {
+    width: 100%;
+}
+
+.banner {
+    display: grid;
+    width: 100%;
+    min-height: 90vh;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: center;
+    padding: 40px;
+    background: radial-gradient(circle, rgba(27,48,34,0.6) 0%, rgba(18,18,18,1) 80%);
+}
+
+.steve {
+    grid-column: 2 / 6;
+    display: flex;
+    justify-content: center;
+}
+
+.steve img {
+    max-width: 100%;
+    height: auto;
+    max-height: 70vh;
+    filter: drop-shadow(0px 10px 20px rgba(0,0,0,0.7));
+    image-rendering: pixelated;
+}
+
+.server {
+    grid-column: 6 / 12;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 40px;
+}
+
+.server h1 {
+    font-family: var(--font-family-minecrafter);
+    font-size: var(--font-h1);
+    color: var(--text-strona);
+    text-shadow: 4px 4px 0px #000;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.server small {
+    font-size: var(--font-h3);
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- KONTENERY SEKCJI --- */
+.container-fluid {
+    width: 80%;
+    margin: 100px auto; 
+    padding: 40px;
+    background-color: var(--bg-panel);
+    border: 3px solid #000;
+    box-shadow: 6px 6px 0px 0px rgba(0,0,0,0.5);
+    scroll-margin-top: 12vh; 
+}
+
+.container-fluid h2 {
+    font-family: var(--font-family-minecrafter);
+    color: var(--text-hover);
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 0px #000;
+}
+
+/* --- REGULAMIN --- */
+.rules-content {
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 2px solid #000;
+    padding: 25px;
+}
+
+.rules-content h3 {
+    color: var(--accent-color);
+    margin: 20px 0 10px 0;
+}
+
+.rules-content h3:first-of-type {
+    margin-top: 0;
+}
+
+.rules-content p {
+    margin-bottom: 8px;
+}
+
+/* --- FORMULARZE LOGOWANIA / REJESTRACJI --- */
+.forms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.form-wrapper {
+    background-color: rgba(10, 10, 10, 0.4);
+    padding: 25px;
+    border: 2px solid #000;
+}
+
+.form-wrapper h2 {
+    font-size: var(--font-h3);
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+}
+
+.form-group input {
+    background-color: var(--bg-input);
+    border: 2px solid #4a4a4a;
+    padding: 12px;
+    color: #fff;
+    font-family: var(--font-family-IBMPlexMono);
+    font-size: 1rem;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--text-hover);
+}
+
+/* --- MEDIA QUERIES --- */
+@media (max-width: 900px) {
+    nav {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .logo {
+        grid-column: 1;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .hamburger {
+        display: block;
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        font-size: 2rem;
+        color: #fff;
+        cursor: pointer;
+        z-index: 101;
+    }
+
+    .subpages {
+        display: none;
+        grid-column: 1;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .subpages ul {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .login-btn-container {
+        display: none;
+        grid-column: 1;
+        justify-content: center;
+        margin-top: 15px;
+    }
+
+    .menu-toggle:checked ~ .subpages {
+        display: block;
+    }
+    .menu-toggle:checked ~ .login-btn-container {
+        display: flex;
+    }
+
+    .banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 20px;
+        min-height: auto;
+    }
+
+    .steve {
+        grid-column: 1;
+        margin-bottom: 20px;
+    }
+
+    .steve img {
+        max-height: 45vh;
+    }
+
+    .server {
+        grid-column: 1;
+        align-items: center;
+        padding-left: 0;
+    }
+
+    .container-fluid {
+        width: 95%;
+        margin: 50px auto;
+        padding: 25px;
+    }
+
+    .forms-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+/*  FORMATOWANIE ZDJĘCIA WIKING */
+.rules-banner {
+    width: 80%;
+    margin: 50px auto; 
+    display: flex;
+    justify-content: center;
+    background-color: var(--bg-panel);
+    border: 3px solid #000;
+    box-shadow: 6px 6px 0px 0px rgba(0,0,0,0.5);
+    padding: 20px;
+}
+
+.rules-banner img {
+    width: 100%;
+    height: auto;
+    max-height: 600px;
+    object-fit: contain; 
+}
+
+@media (max-width: 900px) {
+    .rules-banner {
+        width: 95%;
+        margin: 30px auto;
+        padding: 10px;
+    }
+}

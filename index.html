@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northern Axe | Valhalla Survival – Serwer Minecraft</title>
+    <meta name="description" content="Wkrocz do świata wikingów! 🪓 Przetrwaj mroźne zimy, buduj osady i walcz o honor na naszym szkolnym serwerze Survival. Zostań legendą północy! 🛡️ Zapraszamy!">
+    <meta name="keywords" content="minecraft, serwer minecraft, survival, wikingowie, viking, szkolny serwer, serwer dla uczniów, minecraft survival, polski serwer minecraft, nordycki klimat, budowanie osad, wojny wikingów, mc survival">
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="assets/templates/css/base.css">
+</head>
+<body>
+<div class="wrapper">
+    <!-- NAWIGACJA Z RESPONSIVE MENU HAMBURGER (BEZ JS) -->
+    <nav>
+        <div class="logo">
+            <img src="assets/images/ikona_server_minecraft.ico" alt="logo serwer">
+            <header><h3>Valhalla</h3></header>
+        </div>
+        
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="hamburger">&#9776;</label>
+
+        <div class="subpages">
+            <ul>
+                <li><a href="#info">info server</a></li>
+                <li><a href="#rules">regulamin</a></li>
+                <li><a href="#forms">dołącz do nas</a></li>
+            </ul>
+        </div>
+        <div class="login-btn-container">
+            <a href="#forms"><button>login</button></a>
+        </div>
+    </nav>
+
+    <!-- BANER GŁÓWNY -->
+    <main class="container">
+        <section class="banner">
+            <figure class="steve">
+                <img src="assets/images/skin_Viking_steve.png" alt="Wiking Steve">
+            </figure>
+            <header class="server">
+                <h1>Northern Axe</h1>
+                <small>Valhalla Survival – Serwer Minecraft</small>
+            </header>
+        </section>
+    </main>
+
+    <!-- O SERWERZE -->
+    <section class="container-fluid" id="info">
+        <h2>O serwerze</h2>
+        <p>Wkrocz do niesamowitego świata inspirowanego kulturą wikingów i mitologią nordycką. Przetrwaj mroźne zimy, zakładaj potężne klany i buduj osady, które przetrwają wieki! Nasza mapa skrywa liczne tajemnice, od zapomnianych grobowców ukrytych głęboko w jaskiniach, aż po potężne drakkary zamrożone w lodowcach. Zbierz swoją drużynę, przygotuj zapasy na ciężkie czasy i stań do walki o miano największego jarla na serwerze. Pamiętaj, że każdy wzniesiony mur i każdy wygrany pojedynek przybliża Cię do bram legendarnej Valhalli.</p>
+    </section>
+
+    <!--REGULAMIN ZDJĘCIE-->
+    <div class="rules-banner">
+    <img src="assets/images/viking_code.jpg" alt="Viking Code">
+</div>
+
+    <!-- REGULAMIN -->
+    <section class="container-fluid" id="rules">
+        <h2>Regulamin Osady</h2>
+        <div class="rules-content">
+            <h3>§1. Zasady Ogólne</h3>
+            <p>1. Każdy wiking zobowiązany jest do szacunku wobec innych członków klanu. Nie obrażamy się na czacie globalnym.</p>
+            <p>2. Griefowanie osad należących do innych graczy jest surowo wzbronione i karane banem w otchłani Helheimu.</p>
+            <p>3. Zakaz wykorzystywania błędów gry (duplikowania przedmiotów, przechodzenia przez ściany) pod groźbą wiecznego potępienia i czystki ekwipunku.</p>
+            
+            <h3>§2. Walka i Klany</h3>
+            <p>1. Najazdy na tereny wrogich klanów dozwolone są wyłącznie podczas ogłoszonych Eventów Północy.</p>
+            <p>2. Zakaz używania niedozwolonych modyfikacji (cheatów), które dają niesprawiedliwą przewagę w walce toporem.</p>
+            <p>3. Tereny wokół głównego spawnu oraz strefy handlowej są objęte całkowitym zakazem agresji (strefa pokojowa PVE).</p>
+            
+            <h3>§3. Handel i Surowce</h3>
+            <p>1. Rynek w głównej wiosce służy do wymiany uczciwej. Kradzież ze stoisk handlowych kończy się konfiskatą ekwipunku.</p>
+            <p>2. Szanuj lasy i środowisko – ścinaj drzewa do końca, nie zostawiaj wiszących liści!</p>
+        </div>
+    </section>
+
+    <!-- SEKCJA FORMULARZY (LOGOWANIE I REJESTRACJA) -->
+    <section class="container-fluid" id="forms">
+        <div class="forms-grid">
+            <!-- LOGOWANIE -->
+            <div class="form-wrapper">
+                <h2>Brama Valhalli (Login)</h2>
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="login-name">Nazwa gracza:</label>
+                        <input type="text" id="login-name" name="username" required placeholder="Twój nick z MC">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-pass">Hasło:</label>
+                        <input type="password" id="login-pass" name="password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit">Wkrocz</button>
+                </form>
+            </div>
+
+            <!-- REJESTRACJA -->
+            <div class="form-wrapper">
+                <h2>Zaciąg Wojowników (Rejestracja)</h2>
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="reg-name">Wybierz Nick:</label>
+                        <input type="text" id="reg-name" name="reg_username" required placeholder="Twój nick z MC">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">E-mail pocztowy:</label>
+                        <input type="email" id="reg-email" name="reg_email" required placeholder="viking@valhalla.pl">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-pass">Hasło do profilu:</label>
+                        <input type="password" id="reg-pass" name="reg_password" required placeholder="Min. 8 znaków">
+                    </div>
+                    <button type="submit">Zarejestruj</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>
